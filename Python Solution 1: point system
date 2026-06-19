@@ -1,0 +1,10 @@
+class Solution:
+    def angleClock(self, hour: int, minutes: int) -> float:
+        #60 ticks on a clock
+        hourScore = (hour % 12)*5 + (minutes/60)*5
+        minuteScore = minutes
+        score = abs(minuteScore - hourScore)
+        if score <= 30:
+            return score/60 * 360
+        else:
+            return (60-score)/60 * 360
